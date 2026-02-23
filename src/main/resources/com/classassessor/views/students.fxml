@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.capstonebee.ui.controllers.StudentsController">
+
+    <top>
+        <VBox spacing="8">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Students" style="-fx-font-size:16px; -fx-font-weight:bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Dashboard" onAction="#openDashboard"/>
+                <Button text="Reports" onAction="#openReports"/>
+                <Button text="Import/Export" onAction="#openImportExport"/>
+                <Button text="Settings" onAction="#openSettings"/>
+            </HBox>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Search..." HBox.hgrow="ALWAYS"/>
+                <Button text="Search" onAction="#doSearch"/>
+                <Button text="Refresh" onAction="#refresh"/>
+                <Label fx:id="statusLabel" text="Ready"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.65">
+            <VBox spacing="6">
+                <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="120"/>
+                        <TableColumn fx:id="colName" text="Name" prefWidth="220"/>
+                        <TableColumn fx:id="colProgramme" text="Programme" prefWidth="170"/>
+                        <TableColumn fx:id="colLevel" text="Level" prefWidth="80"/>
+                        <TableColumn fx:id="colGpa" text="GPA" prefWidth="70"/>
+                        <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
+                        <TableColumn fx:id="colPhone" text="Phone" prefWidth="140"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="8">
+                <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                <Label text="Student Form" style="-fx-font-weight:bold;"/>
+
+                <TextField fx:id="idField" promptText="Student ID"/>
+                <TextField fx:id="nameField" promptText="Full Name"/>
+                <ComboBox fx:id="programmeCombo" promptText="Programme" editable="true"/>
+                <ComboBox fx:id="levelCombo" promptText="Level"/>
+                <TextField fx:id="gpaField" promptText="GPA"/>
+                <TextField fx:id="emailField" promptText="Email"/>
+                <TextField fx:id="phoneField" promptText="Phone"/>
+                <ComboBox fx:id="statusCombo" promptText="Status"/>
+
+                <HBox spacing="8">
+                    <Button text="Add" onAction="#addStudent" HBox.hgrow="ALWAYS"/>
+                    <Button text="Update" onAction="#updateStudent" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <Button text="Delete" onAction="#deleteStudent"/>
+            </VBox>
+        </SplitPane>
+    </center>
+
+</BorderPane>

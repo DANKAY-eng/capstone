@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.capstonebee.ui.controllers.ReportsController">
+
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Reports" style="-fx-font-size:16px; -fx-font-weight:bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Dashboard" onAction="#openDashboard"/>
+                <Button text="Students" onAction="#openStudents"/>
+                <Button text="Import/Export" onAction="#openImportExport"/>
+                <Button text="Settings" onAction="#openSettings"/>
+            </HBox>
+
+            <HBox spacing="14">
+                <Label text="Total:"/><Label fx:id="lblTotal" text="0"/>
+                <Label text="At Risk:"/><Label fx:id="lblAtRisk" text="0"/>
+                <Label text=":%"/><Label fx:id="lblPercent" text="0%"/>
+                <Label text="Threshold:"/><Label fx:id="lblThreshold" text="2.00"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="At-Risk Students"/>
+                <TableView fx:id="riskTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="110"/>
+                        <TableColumn fx:id="colName" text="Name" prefWidth="220"/>
+                        <TableColumn fx:id="colProgramme" text="Programme" prefWidth="200"/>
+                        <TableColumn fx:id="colGpa" text="GPA" prefWidth="80"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="6" prefWidth="320">
+                <Label text="Programme Summary"/>
+                <TableView fx:id="programmeTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colProgName" text="Programme" prefWidth="220"/>
+                        <TableColumn fx:id="colProgCount" text="Count" prefWidth="80"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

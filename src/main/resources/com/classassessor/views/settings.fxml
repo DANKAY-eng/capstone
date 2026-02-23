@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.capstonebee.ui.controllers.SettingsController">
+
+    <top>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Label text="Settings" style="-fx-font-size:16px; -fx-font-weight:bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <Label text="At-Risk GPA Threshold"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Threshold:"/>
+                <Spinner fx:id="spThreshold" prefWidth="140"/>
+            </HBox>
+            <Label fx:id="lblThresholdHint" wrapText="true"/>
+
+            <Separator/>
+
+            <Label text="Programmes"/>
+            <ListView fx:id="lvProgrammes" prefHeight="220"/>
+
+            <HBox spacing="8">
+                <TextField fx:id="txtProgramme" promptText="Programme name..." HBox.hgrow="ALWAYS"/>
+                <Button text="Add" onAction="#onAddProgramme"/>
+                <Button text="Rename" onAction="#onRenameProgramme"/>
+                <Button text="Delete" onAction="#onDeleteProgramme"/>
+            </HBox>
+            <Label fx:id="lblProgMsg" wrapText="true"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="8" alignment="CENTER_RIGHT">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Button text="Close" onAction="#onClose"/>
+            <Button text="Save" onAction="#onSave" defaultButton="true"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.capstonebee.ui.controllers.ImportExportController">
+
+    <top>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <Label text="Import / Export" style="-fx-font-size:16px; -fx-font-weight:bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Dashboard" onAction="#openDashboard"/>
+            <Button text="Students" onAction="#openStudents"/>
+            <Button text="Reports" onAction="#openReports"/>
+            <Button text="Settings" onAction="#openSettings"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <HBox spacing="10">
+                <Button text="Import CSV" onAction="#importCsv"/>
+                <Button text="Export All" onAction="#exportAll"/>
+                <Button text="Export Top" onAction="#exportTop"/>
+                <Button text="Export At Risk" onAction="#exportRisk"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statusLabel" text="Ready"/>
+            </HBox>
+
+            <HBox spacing="16">
+                <Label text="Imported:"/>
+                <Label fx:id="importedLbl" text="0"/>
+                <Label text="Errors:"/>
+                <Label fx:id="errorsLbl" text="0"/>
+                <ProgressBar fx:id="progressBar" prefWidth="180" visible="false"/>
+                <Label fx:id="progressText" text=""/>
+            </HBox>
+
+            <TextArea fx:id="importLogArea" prefRowCount="8" editable="false"/>
+
+            <Label text="Preview"/>
+            <TableView fx:id="previewTable" prefHeight="220">
+                <columns>
+                    <TableColumn fx:id="idCol" text="Student ID" prefWidth="120"/>
+                    <TableColumn fx:id="nameCol" text="Name" prefWidth="180"/>
+                    <TableColumn fx:id="programmeCol" text="Programme" prefWidth="200"/>
+                    <TableColumn fx:id="gpaCol" text="GPA" prefWidth="80"/>
+                    <TableColumn fx:id="statusCol" text="Status/Error" prefWidth="260"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="resultLabel" text=""/>
+        </VBox>
+    </center>
+
+</BorderPane>
